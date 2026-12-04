@@ -63,6 +63,14 @@ task eval:reanimated:summary -- results.json
 
 Keep each copy of the plugin outside this repo. `claude plugin eval` also runs the cases of a folder below the repo root that has its own `.claude-plugin/plugin.json` and `evals/` folder, and it uses that copy as the plugin for them.
 
+### Run it from GitHub
+
+1. Open **Actions**, then **Evals**, then **Run workflow**.
+2. Set the model, the runs for each case, the cost limit in USD and the case filter.
+3. When the job ends, read the result table in the job summary. The artifact `reanimated-eval-results` holds `results.json` and `report.html`.
+
+The workflow reads the API key from the secret `ANTHROPIC_API_KEY`. A low score does not fail the job. The job fails if the cost limit stops the run or if a run ends on an API error.
+
 ### Compare with Expo's plugin
 
 `claude plugin eval` reads cases only from a folder inside the plugin under test. It refuses an `--eval-dir` path outside the plugin and it refuses a link. Thus the task copies the cases into a clone of Expo's plugin:

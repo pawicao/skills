@@ -1,0 +1,69 @@
+name: Evals
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Model of the agent under test
+        type: string
+        default: claude-haiku-5-5
+      runs:
+        description: Runs of each case, with the plugin and with no plugin
+        type: number
+        default: 3
+      max_cost_usd:
+        description: Cost limit in USD at list price
+        type: number
+        default: 2
+      case:
+        description: Case name filter (glob)
+        type: string
+        default: '*'
+
+permissions:
+  contents: read
+
+jobs:
+  reanimated:
+    if: github.repository == 'software-mansion-labs/skills'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      RESULTS_DIR: eval-results
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Claude Code
+        run: npm install --global @anthropic-ai/claude-code
+
+      - name: Install Task
+        uses: arduino/setup-task@v2
+        with:
+          version: 3.x
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Run the Reanimated eval
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MODEL: ${{ inputs.model }}
+          RUNS: ${{ inputs.runs }}
+          MAX_COST_USD: ${{ inputs.max_cost_usd }}
+          CASE: ${{ inputs.case }}
+        run: |
+          mkdir -p "$RESULTS_DIR"
+          task eval:reanimated -- --trust-plugin --json "$RESULTS_DIR/results.json" --report "$RESULTS_DIR/report.html"
+
+      - name: Write the result table
+        if: always()
+        run: task eval:reanimated:summary -- "$RESULTS_DIR/results.json" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the JSON result and the HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reanimated-eval-results
+          path: ${{ env.RESULTS_DIR }}
