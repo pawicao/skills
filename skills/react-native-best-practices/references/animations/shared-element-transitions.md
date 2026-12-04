@@ -286,4 +286,3 @@ When Reanimated cannot run a transition, the two views show in their own places 
 - **A boundary that is always active**: `isActive` or `isActive={true}` on each screen, or one boundary around the navigator. `isActive` must be `true` on one screen at a time.
 - **A boundary around one view.** The boundary marks a screen. Wrap the whole screen.
 - **Old limits that do not apply to 4.8**: "experimental, not for production", "only the native stack", "no tab navigator", "no custom animations". With boundaries, the feature works with stacks, tabs, nested navigators, modals, and without a navigator.
-- **`.duration(550).springify()`.** The spring ignores that duration. Write `.springify(550)`.
