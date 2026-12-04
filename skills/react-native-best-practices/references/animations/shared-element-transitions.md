@@ -15,7 +15,7 @@ A shared element transition moves a view from its place on one screen to the pla
 - The view does not move
 - Common errors
 
-For the full API lists, webfetch the documentation page linked in each section heading.
+For the full API lists, first find the identifier in `node_modules/react-native-reanimated/lib/typescript`, which matches the installed version. The documentation page linked in each section heading describes the newest version only; webfetch it second.
 
 ---
 
