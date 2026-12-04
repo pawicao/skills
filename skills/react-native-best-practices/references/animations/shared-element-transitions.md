@@ -4,6 +4,17 @@ A shared element transition moves a view from its place on one screen to the pla
 
 **A `sharedTransitionTag` alone does nothing.** A transition runs only between two `SharedTransitionBoundary` components. You need the two parts: the same tag on the two views, and a boundary around each screen. Code with the tags and without the boundaries compiles, shows no error, and no view moves.
 
+## Contents
+
+- When to use
+- Version check
+- The two necessary parts
+- Navigation setups
+- Changing the motion
+- Children of shared views
+- The view does not move
+- Common errors
+
 For the full API lists, webfetch the documentation page linked in each section heading.
 
 ---
