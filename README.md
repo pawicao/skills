@@ -99,6 +99,10 @@ Guidance for building sub-second-latency live streaming with moq-kit, Software M
 
 Software Mansion's guide for migrating Expo SDK apps to Meta Quest using the [expo-horizon](https://github.com/software-mansion-labs/expo-horizon) packages. Covers build flavors for Quest, panel sizing, device detection, and migrating `expo-location` and `expo-notifications` to their Horizon counterparts, through Meta Horizon Store publishing.
 
+## Data
+
+The skills are Markdown text files. The skills and the Claude Code plugin have no telemetry and send no data. Some skills tell the agent to use other tools, for example [Radon IDE](./skills/radon-mcp/). These tools have their own data rules.
+
 ## Development
 
 This project uses [Task](https://taskfile.dev) as a task runner. Install with `brew install go-task`.
