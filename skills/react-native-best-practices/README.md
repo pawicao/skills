@@ -8,7 +8,7 @@ Add this skill to give your AI coding agent accurate, current guidance for Softw
 
 | Sub-skill | Covers | Status |
 |-----------|--------|--------|
-| [Animations](./references/animations/) | Reanimated 4, CSS transitions, CSS animations, CSS pseudo-selectors and callbacks, shared values, canvas animations (Skia), GPU shader animations (WebGPU, TypeGPU), layout animations, scroll-driven animations, SVG animations, 120fps, performance flags | Complete |
+| [Animations](./references/animations/) | Reanimated 4, CSS transitions, CSS animations, CSS pseudo-selectors and callbacks, shared values, canvas animations (Skia), GPU shader animations (WebGPU, TypeGPU), layout animations, shared element transitions, scroll-driven animations, SVG animations, 120fps, performance flags | Complete |
 | [Gestures](./references/gestures/) | Gesture Handler: tap, pan, pinch, rotation, fling, hover, long press, Pressable, RectButton, Swipeable, Touchable, DrawerLayout, gesture composition, testing | Complete |
 | [SVG](./references/svg/) | React Native SVG: when to use vs expo-image/Skia/Lottie/Rive/fonts/WebView, installation, loading (URI/XML/file), touch events, filters, FilterImage, performance pitfalls, iOS memory leaks | Complete |
 | [On-device AI](./references/on-device-ai/) | Routes to the standalone `react-native-executorch` skill for setup, ready-made models and hooks, custom models and pipelines, and troubleshooting | Complete |
@@ -31,6 +31,7 @@ react-native-best-practices/
     │   ├── css-pseudo-selectors.md       # :hover/:active/:focus without React state
     │   ├── animation-functions.md        # Core hooks, withSpring, withTiming, withDecay, composition
     │   ├── layout-animations.md          # Entering/exiting, transitions, keyframes
+    │   ├── shared-element-transitions.md # A view that moves between two screens: sharedTransitionTag, SharedTransitionBoundary
     │   ├── scroll-and-events.md          # Scroll-driven animations, useAnimatedReaction, useFrameCallback
     │   ├── canvas-animations.md           # Skia canvas animations, path morphing, SKSL shaders, gesture integration
     │   ├── canvas-atlas.md                # Atlas batched sprite/tile animation, useTexture, useRSXformBuffer, RSXform
@@ -44,7 +45,8 @@ react-native-best-practices/
     │   ├── continuous-gestures.md        # Pan, Pinch, Rotation, LongPress, Fling, Hover
     │   ├── gesture-composition.md        # Simultaneous, Race, Exclusive, VirtualGestureDetector
     │   ├── swipeable-and-drawer.md       # ReanimatedSwipeable, ReanimatedDrawerLayout
-    │   └── testing.md                    # Jest setup, fireGestureHandler, troubleshooting
+    │   ├── testing.md                    # Jest setup, fireGestureHandler, troubleshooting
+    │   └── v2-to-v3-migration.md         # Builder API to hook API migration, renamed callbacks
     ├── svg/
     │   ├── SKILL.md                      # When to use react-native-svg vs alternatives
     │   ├── when-to-use.md               # Choosing between svg, expo-image, icons, Skia, Lottie
@@ -57,6 +59,7 @@ react-native-best-practices/
     │   ├── SKILL.md                      # Runtime model, API decision tree, critical rules
     │   ├── threading-api.md              # Scheduling APIs, Worker Runtimes, sync/async
     │   ├── shared-memory.md              # Closures, Serializable, Synchronizable
+    │   ├── performance-practices.md      # Runtime reuse, serialization, scheduling and thread-blocking overhead
     │   └── setup-and-advanced.md         # Installation, Babel config, Bundle Mode, Jest
     ├── enable-worklets-bundle-mode/
     │   ├── SKILL.md                      # State detection, babel plugin, metro config, patches, verification
