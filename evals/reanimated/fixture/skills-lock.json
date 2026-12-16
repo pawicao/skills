@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "migrate-to-css-animations": {
+      "computedHash": "cd7c6da373c661c4a9e1bcd31d9046ccc65d2a384c8f850552ebac84f7612bb1",
+      "skillPath": "skills/migrate-to-css-animations/SKILL.md",
+      "source": "react-native-reanimated",
+      "sourceType": "node_modules",
+      "version": "4.8.0"
+    },
+    "react-native-reanimated": {
+      "computedHash": "e79b0cba7f3184ea2708a9446c421c6034440ef5ab923e19f4e39965894b18af",
+      "skillPath": "skills/react-native-reanimated/SKILL.md",
+      "source": "react-native-reanimated",
+      "sourceType": "node_modules",
+      "version": "4.8.0"
+    }
+  },
+  "version": 2
+}

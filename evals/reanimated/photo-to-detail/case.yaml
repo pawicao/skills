@@ -48,3 +48,12 @@ graders:
     pattern: >-
       "name":"(?:Read|Grep)","input":\{[^\n]*node_modules/react-native-reanimated/package\.json
     arm: with-only
+  - name: opened-the-linked-skill
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[^":]+:)?(?:react-native-reanimated|migrate-to-css-animations)"'
+  - name: read-the-linked-skill-md
+    type: tool_used
+    tool: Read
+    input_match: 'skills/(?:react-native-reanimated|migrate-to-css-animations)/SKILL\.md'
+    arm: with-only
