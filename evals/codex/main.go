@@ -48,6 +48,9 @@ remote_plugin = false
 
 [skills.bundled]
 enabled = false
+
+[sandbox_workspace_write]
+network_access = true
 `
 
 type options struct {
