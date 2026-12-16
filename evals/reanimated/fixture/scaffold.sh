@@ -12,6 +12,7 @@ main() {
   for name in "${INSTALLED_PACKAGES[@]}"; do
     install_pinned_package "$name"
   done
+  install_package_skills
 }
 
 install_pinned_package() {
@@ -25,6 +26,13 @@ install_pinned_package() {
   tarball="$(npm pack --silent --pack-destination "$TMPDIR" "$name@$version")"
   mkdir -p "node_modules/$name"
   tar -xzf "$TMPDIR/$tarball" -C "node_modules/$name" --strip-components=1
+}
+
+install_package_skills() {
+  local package_dir="node_modules/react-native-reanimated"
+  if [[ -d "$package_dir" ]]; then
+    cp -R "$FIXTURE_DIR/package-skills" "$package_dir/skills"
+  fi
 }
 
 pinned_version() {

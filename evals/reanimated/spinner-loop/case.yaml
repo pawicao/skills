@@ -38,3 +38,18 @@ graders:
     tool: Read
     input_match: 'references/animations/animations\.md'
     arm: with-only
+  - name: opened-the-plugin-skill
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[^":]+:)?react-native-best-practices"'
+    arm: with-only
+  - name: read-a-package-skill-file
+    type: tool_used
+    tool: Read
+    input_match: 'node_modules/react-native-reanimated/skills/'
+    arm: with-only
+  - name: fetched-a-docs-page
+    type: tool_used
+    tool: WebFetch
+    input_match: 'https?://'
+    arm: with-only
